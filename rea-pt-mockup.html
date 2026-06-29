@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rede ex aequo — Mockup Redesign</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #1a1a2e;
+      background: #fff;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; }
+
+    /* ── Design Tokens ── */
+    :root {
+      --red:    #E63946;
+      --orange: #F4A261;
+      --yellow: #F6C90E;
+      --green:  #2A9D8F;
+      --blue:   #457B9D;
+      --violet: #7B2D8B;
+      --pride-gradient: linear-gradient(90deg, #E63946 0%, #F4A261 20%, #F6C90E 40%, #2A9D8F 60%, #457B9D 80%, #7B2D8B 100%);
+      --dark:   #1a1a2e;
+      --mid:    #4a4a6a;
+      --light:  #f8f7fc;
+      --white:  #ffffff;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.10);
+    }
+
+    /* ── Utility Classes ── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+      border: none;
+      line-height: 1;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.18); }
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+    }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid #fff;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.15); }
+    .btn-dark {
+      background: var(--dark);
+      color: #fff;
+    }
+    .section-label {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--mid);
+      max-width: 600px;
+    }
+
+    /* ── BANNER: mockup notice ── */
+    .mockup-banner {
+      background: #1a1a2e;
+      color: #fff;
+      text-align: center;
+      font-size: .8rem;
+      padding: 8px 16px;
+      letter-spacing: .05em;
+    }
+    .mockup-banner span { color: var(--yellow); font-weight: 700; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid #efefef;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 24px;
+    }
+    .nav-logo {
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-logo .rainbow-bar {
+      width: 6px;
+      height: 32px;
+      border-radius: 3px;
+      background: var(--pride-gradient);
+      background-size: 200% 100%;
+      transform: rotate(0deg);
+    }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 8px;
+      align-items: center;
+    }
+    .nav-links a {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: .95rem;
+      color: var(--mid);
+      font-weight: 500;
+      transition: background .15s, color .15s;
+    }
+    .nav-links a:hover { background: var(--light); color: var(--dark); }
+    .nav-cta {
+      background: var(--red);
+      color: #fff !important;
+      font-weight: 700 !important;
+      padding: 10px 20px !important;
+      border-radius: 50px !important;
+    }
+    .nav-cta:hover { background: #c0303c !important; color: #fff !important; }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--dark);
+      color: #fff;
+      padding: 90px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: var(--pride-gradient);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; right: -80px;
+      width: 420px; height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(69,123,157,0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.85);
+      font-size: .8rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      letter-spacing: .05em;
+    }
+    .hero-badge .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: var(--pride-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.75);
+      max-width: 520px;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .hero-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      min-width: 220px;
+      backdrop-filter: blur(8px);
+    }
+    .hero-card h3 { font-size: .85rem; color: rgba(255,255,255,.6); margin-bottom: 6px; font-weight: 500; }
+    .hero-card .big { font-size: 2.6rem; font-weight: 900; line-height: 1; margin-bottom: 4px; }
+    .hero-card p { font-size: .85rem; color: rgba(255,255,255,.55); }
+    .hero-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ── IMPACT STRIP ── */
+    .impact-strip {
+      background: var(--light);
+      border-bottom: 1px solid #e8e8f0;
+      padding: 32px 0;
+    }
+    .impact-inner {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .impact-item { text-align: center; }
+    .impact-item .num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--dark);
+      line-height: 1;
+    }
+    .impact-item .num span { color: var(--red); }
+    .impact-item p { font-size: .85rem; color: var(--mid); margin-top: 4px; }
+    .impact-divider { width: 1px; height: 40px; background: #d0d0e0; }
+
+    /* ── DONATE SECTION ── */
+    .donate-section {
+      padding: 80px 0;
+      background: #fff;
+    }
+    .donate-header { text-align: center; margin-bottom: 48px; }
+    .donate-header .section-sub { margin: 0 auto; }
+    .donate-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    .donate-card {
+      border: 2px solid #efefef;
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      text-align: center;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .donate-card:hover {
+      border-color: var(--red);
+      box-shadow: var(--shadow);
+      transform: translateY(-4px);
+    }
+    .donate-card.featured {
+      border-color: var(--red);
+      background: linear-gradient(135deg, #fff5f5 0%, #fff 100%);
+    }
+    .donate-card .badge {
+      position: absolute;
+      top: 14px; right: 14px;
+      background: var(--red);
+      color: #fff;
+      font-size: .7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .donate-icon {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin: 0 auto 16px;
+    }
+    .icon-red { background: #fee2e2; }
+    .icon-blue { background: #dbeafe; }
+    .icon-green { background: #d1fae5; }
+    .donate-card h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .donate-card p {
+      font-size: .9rem;
+      color: var(--mid);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    .irs-band {
+      background: linear-gradient(135deg, #1a1a2e 0%, #2d2d50 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 36px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .irs-band h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .irs-band p {
+      font-size: .95rem;
+      color: rgba(255,255,255,.7);
+      max-width: 520px;
+    }
+    .irs-badge {
+      background: var(--yellow);
+      color: var(--dark);
+      font-size: .75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 50px;
+      display: inline-block;
+      margin-bottom: 10px;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    /* ── WHAT WE DO ── */
+    .pillars {
+      background: var(--light);
+      padding: 80px 0;
+    }
+    .pillars-header { margin-bottom: 48px; }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .pillar-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+      border-top: 4px solid transparent;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .pillar-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .pillar-card.red { border-top-color: var(--red); }
+    .pillar-card.blue { border-top-color: var(--blue); }
+    .pillar-card.green { border-top-color: var(--green); }
+    .pillar-icon { font-size: 2rem; margin-bottom: 14px; }
+    .pillar-card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 10px; }
+    .pillar-card p { font-size: .9rem; color: var(--mid); line-height: 1.6; margin-bottom: 16px; }
+    .link-arrow {
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap .15s;
+    }
+    .link-arrow:hover { gap: 10px; }
+
+    /* ── UPCOMING EVENTS ── */
+    .events-section { padding: 80px 0; }
+    .events-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 36px;
+    }
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .event-card {
+      border: 1px solid #e8e8f0;
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .event-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+    .event-date {
+      background: var(--light);
+      border-radius: 8px;
+      padding: 10px 14px;
+      text-align: center;
+      min-width: 54px;
+      flex-shrink: 0;
+    }
+    .event-date .month {
+      font-size: .65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--red);
+      letter-spacing: .1em;
+    }
+    .event-date .day {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--dark);
+      line-height: 1;
+    }
+    .event-info h4 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .event-info p { font-size: .85rem; color: var(--mid); line-height: 1.5; }
+    .event-tag {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: .72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+      letter-spacing: .05em;
+    }
+    .tag-red { background: #fee2e2; color: var(--red); }
+    .tag-blue { background: #dbeafe; color: #1d4ed8; }
+
+    /* ── SUPPORT BAR ── */
+    .support-bar {
+      background: var(--green);
+      color: #fff;
+      padding: 48px 0;
+      text-align: center;
+    }
+    .support-bar h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 10px; }
+    .support-bar p { font-size: 1rem; color: rgba(255,255,255,.85); margin-bottom: 28px; max-width: 500px; margin-left: auto; margin-right: auto; }
+    .support-bar .btn-white {
+      background: #fff;
+      color: var(--green);
+      font-weight: 700;
+    }
+    .support-bar .btn-white:hover { background: rgba(255,255,255,.9); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,.6);
+      padding: 56px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+    .footer-brand p { font-size: .9rem; line-height: 1.6; margin-top: 12px; max-width: 260px; }
+    .footer-logo {
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    footer h4 { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #fff; margin-bottom: 14px; }
+    footer ul { list-style: none; }
+    footer li { margin-bottom: 8px; }
+    footer a { color: rgba(255,255,255,.55); font-size: .9rem; transition: color .15s; }
+    footer a:hover { color: #fff; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p { font-size: .8rem; }
+    .social-links { display: flex; gap: 12px; }
+    .social-btn {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .85rem;
+      color: rgba(255,255,255,.7);
+      transition: background .15s, color .15s;
+    }
+    .social-btn:hover { background: rgba(255,255,255,.2); color: #fff; }
+
+    /* ── ANNOTATION LAYER (mockup only) ── */
+    .annotation {
+      position: relative;
+    }
+    .annot-tag {
+      position: absolute;
+      background: #FBBF24;
+      color: #1a1a2e;
+      font-size: .7rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0,0,0,.2);
+      pointer-events: none;
+    }
+    .annot-tag::before {
+      content: '▶ ';
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-stats { flex-direction: row; }
+      .donate-grid, .pillars-grid { grid-template-columns: 1fr; }
+      .events-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .hero h1 { font-size: 2.2rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mockup notice -->
+  <div class="mockup-banner">
+    <span>✦ MOCKUP DE REDESIGN</span> — Preparado por TCG para rede ex aequo · Maio 2026
+  </div>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="rainbow-bar"></div>
+        rede ex aequo
+      </a>
+      <ul class="nav-links">
+        <li><a href="#quem-somos">Quem somos</a></li>
+        <li><a href="#o-que-fazemos">O que fazemos</a></li>
+        <li><a href="#eventos">Eventos</a></li>
+        <li><a href="#apoio">Apoio & Saúde</a></li>
+        <li><a href="#contactos">Contactos</a></li>
+        <li><a class="nav-cta" href="#donativos">❤ Fazer Donativo</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero annotation" id="quem-somos">
+    <div class="annot-tag" style="top:20px; right:24px;">NOVO: Hero claro, CTA de donativo acima da dobra</div>
+    <div class="container hero-inner">
+      <div>
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Associação de jovens LGBTI em Portugal desde 2002
+        </div>
+        <h1>Um espaço seguro<br/>para <em>jovens LGBTI</em><br/>em Portugal</h1>
+        <p>A rede ex aequo apoia jovens lésbicas, gays, bissexuais, trans, intersexo e apoiantes entre os 16 e os 30 anos — com educação, comunidade e acompanhamento em todo o país.</p>
+        <div class="hero-actions">
+          <a href="#donativos" class="btn btn-primary">❤ Fazer um Donativo</a>
+          <a href="#o-que-fazemos" class="btn btn-outline">Conhece o nosso trabalho</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-card">
+          <h3>Anos de missão</h3>
+          <div class="big">23</div>
+          <p>desde 2002</p>
+        </div>
+        <div class="hero-card">
+          <h3>Jovens apoiados</h3>
+          <div class="big">🇵🇹</div>
+          <p>em todo o país</p>
+        </div>
+        <div class="hero-card">
+          <h3>Núcleos locais</h3>
+          <div class="big">+10</div>
+          <p>de norte a sul</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── IMPACT STRIP ── -->
+  <section class="impact-strip">
+    <div class="container impact-inner">
+      <div class="impact-item">
+        <div class="num">23<span>+</span></div>
+        <p>anos de ativismo</p>
+      </div>
+      <div class="impact-divider"></div>
+      <div class="impact-item">
+        <div class="num">100<span>%</span></div>
+        <p>voluntários e apaixonados</p>
+      </div>
+      <div class="impact-divider"></div>
+      <div class="impact-item">
+        <div class="num">18</div>
+        <p>distritos cobertos</p>
+      </div>
+      <div class="impact-divider"></div>
+      <div class="impact-item">
+        <div class="num">16–30</div>
+        <p>anos de idade</p>
+      </div>
+      <div class="impact-divider"></div>
+      <div class="impact-item">
+        <div class="num">IGLYO</div>
+        <p>membro internacional</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DONATIVOS ── -->
+  <section class="donate-section" id="donativos">
+    <div class="container">
+      <div class="donate-header annotation">
+        <div class="annot-tag" style="top:-28px; right:0;">NOVO: Secção de donativo na página principal — 3 formas claras</div>
+        <div class="section-label">Apoia-nos</div>
+        <h2 class="section-title">O teu apoio muda vidas</h2>
+        <p class="section-sub">O nosso trabalho é feito de voluntariado e de donativos de pessoas como tu. Cada contribuição ajuda jovens LGBTI a encontrar apoio, comunidade e esperança.</p>
+      </div>
+
+      <div class="donate-grid">
+        <!-- Card 1 -->
+        <div class="donate-card featured">
+          <div class="badge">Mais popular</div>
+          <div class="donate-icon icon-red">❤</div>
+          <h3>GoFundMe</h3>
+          <p>Faz uma doação online de forma rápida e segura. Podes partilhar com os teus amigos!</p>
+          <a href="https://pt.gofundme.com/f/rede-ex-aequo" target="_blank" class="btn btn-primary" style="width:100%; text-align:center;">Doar agora →</a>
+        </div>
+        <!-- Card 2 -->
+        <div class="donate-card">
+          <div class="donate-icon icon-blue">📱</div>
+          <h3>MB WAY</h3>
+          <p>Envia um donativo direto pelo telemóvel. Rápido, sem complicações.</p>
+          <p style="font-weight:800; font-size:1.1rem; color:var(--dark); margin-bottom:16px;">968 781 841</p>
+          <a href="tel:+351968781841" class="btn btn-dark" style="width:100%; text-align:center;">Copiar número</a>
+        </div>
+        <!-- Card 3 -->
+        <div class="donate-card">
+          <div class="donate-icon icon-green">🏦</div>
+          <h3>Transferência Bancária</h3>
+          <p>IBAN: <strong>PT50 0035 0379 00001089230 16</strong><br/>BIC: CGDIPTPL · CGD</p>
+          <a href="https://rea.pt/donativos" target="_blank" class="btn btn-dark" style="width:100%; text-align:center; margin-top:8px;">Ver dados completos</a>
+        </div>
+      </div>
+
+      <!-- IRS Consignation Band -->
+      <div class="irs-band annotation">
+        <div class="annot-tag" style="top:-18px; left:0;">NOVO: IRS destacado — sem custo para o doador</div>
+        <div>
+          <div class="irs-badge">✦ Sem custo para ti</div>
+          <h3>Consigna o teu IRS à rede ex aequo</h3>
+          <p>Ao preencher a tua declaração de IRS, podes destinar 0,5% do imposto a pagar à rede ex aequo — é completamente gratuito para ti e faz uma enorme diferença para nós.</p>
+        </div>
+        <a href="https://rea.pt/rea/consignacao-irs" target="_blank" class="btn btn-primary" style="white-space:nowrap; flex-shrink:0;">Saber como →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── O QUE FAZEMOS ── -->
+  <section class="pillars" id="o-que-fazemos">
+    <div class="container">
+      <div class="pillars-header">
+        <div class="section-label">A nossa missão</div>
+        <h2 class="section-title">O que fazemos</h2>
+        <p class="section-sub">Três pilares de atuação que nos guiam há 23 anos.</p>
+      </div>
+      <div class="pillars-grid">
+        <div class="pillar-card red">
+          <div class="pillar-icon">🎓</div>
+          <h3>Projecto Educação LGBTI</h3>
+          <p>Sessões de esclarecimento e debate sobre identidade e orientação sexual em escolas de todo o país, incluindo ilhas.</p>
+          <a href="https://rea.pt/educacao" class="link-arrow">Saber mais →</a>
+        </div>
+        <div class="pillar-card blue">
+          <div class="pillar-icon">🤝</div>
+          <h3>Núcleos de Jovens</h3>
+          <p>Grupos locais em todo o país onde jovens LGBTI se encontram, convivem e constroem comunidade num espaço seguro.</p>
+          <a href="https://rea.pt/nucleos" class="link-arrow">Ver núcleos →</a>
+        </div>
+        <div class="pillar-card green">
+          <div class="pillar-icon">💙</div>
+          <h3>Apoio e Saúde</h3>
+          <p>Recursos, guias e acompanhamento para jovens que precisam de apoio relacionado com a sua identidade LGBTI.</p>
+          <a href="https://rea.pt/apoio" class="link-arrow">Encontrar apoio →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EVENTOS ── -->
+  <section class="events-section" id="eventos">
+    <div class="container">
+      <div class="events-header">
+        <div>
+          <div class="section-label">Agenda</div>
+          <h2 class="section-title">Próximos eventos</h2>
+        </div>
+        <a href="https://rea.pt/eventos" class="link-arrow">Ver agenda completa →</a>
+      </div>
+      <div class="events-grid">
+        <div class="event-card">
+          <div class="event-date">
+            <div class="month">Jul</div>
+            <div class="day">3</div>
+          </div>
+          <div class="event-info">
+            <h4>Encontro de Jovens LGBTI Inter-ilhas 2026</h4>
+            <p>Um encontro anual que reúne jovens LGBTI de diferentes ilhas para conviver e debater temas de interesse coletivo.</p>
+            <span class="event-tag tag-blue">Encontro</span>
+          </div>
+        </div>
+        <div class="event-card">
+          <div class="event-date">
+            <div class="month">Ago</div>
+            <div class="day">22</div>
+          </div>
+          <div class="event-info">
+            <h4>23º Acampamento de Verão LGBTI</h4>
+            <p>O nosso maior evento do ano — uma semana de atividades, comunidade e muito convívio para jovens dos 16 aos 30 anos.</p>
+            <span class="event-tag tag-red">Acampamento</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SUPPORT CTA ── -->
+  <section class="support-bar" id="apoio">
+    <div class="container">
+      <h2>Precisas de apoio?</h2>
+      <p>Estamos aqui para ti. Consulta os nossos recursos, guias e contacta a nossa equipa.</p>
+      <a href="https://rea.pt/apoio" class="btn btn-white">Encontrar apoio ❤</a>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer id="contactos">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="rainbow-bar" style="width:5px; height:26px; background: var(--pride-gradient); border-radius:3px;"></div>
+            rede ex aequo
+          </div>
+          <p>Associação de jovens lésbicas, gays, bissexuais, trans, intersexo e apoiantes com idades entre os 16 e os 30 anos em Portugal.</p>
+        </div>
+        <div>
+          <h4>Associação</h4>
+          <ul>
+            <li><a href="https://rea.pt/apresentacao">Quem somos</a></li>
+            <li><a href="https://rea.pt/comunicados">Comunicados</a></li>
+            <li><a href="https://rea.pt/apoios">Quem nos apoia</a></li>
+            <li><a href="https://rea.pt/voluntaria-te">Voluntaria-te</a></li>
+            <li><a href="https://rea.pt/associar">Associa-te</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Apoio</h4>
+          <ul>
+            <li><a href="https://rea.pt/apoio">Apoio e saúde</a></li>
+            <li><a href="https://rea.pt/nucleos">Núcleos</a></li>
+            <li><a href="https://rea.pt/educacao">Projecto Educação</a></li>
+            <li><a href="https://rea.pt/forum">Fórum</a></li>
+            <li><a href="https://rea.pt/contactos">Contactos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Donativos</h4>
+          <ul>
+            <li><a href="https://pt.gofundme.com/f/rede-ex-aequo">GoFundMe</a></li>
+            <li><a href="https://rea.pt/donativos">Transferência bancária</a></li>
+            <li><a href="https://rea.pt/rea/consignacao-irs">Consignar IRS</a></li>
+            <li><a href="https://rea.pt/rea/donativos/madrinhas-e-padrinhos-do-projeto-educacao-lgbti">Madrinhas e Padrinhos</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 rede ex aequo · geral@rea.pt · +351 968 781 841<br/>Rua dos Fanqueiros 38, 3º esq, 1100-231 Lisboa</p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/redeexaequo" class="social-btn" title="Facebook">f</a>
+          <a href="https://www.instagram.com/redeexaequo/" class="social-btn" title="Instagram">📷</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
